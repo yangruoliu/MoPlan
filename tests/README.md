@@ -15,9 +15,7 @@ python -m pytest tests/test_setup.py -q      # one module
 the installation files: the package pins in `requirements.txt` and `environment.yml`, `setup/checksums.json`, the
 offline code paths of `setup/download_weights.py` and `setup/check_env.py`, the shell scripts under `setup/` and the
 `.gitignore` rules. `test_integration.py` checks the components against each other: the weight checksums against
-`tools/weights_manifest.json`, the config paths the code names, the flags the launchers pass to each script, the
-showcase commands against `generate.py`, and the showcase helper (case numbers, the README case table, and verify on
-references that are evaluation exports).
+`tools/weights_manifest.json`, the config paths the code names, and the flags the launchers pass to each script.
 
 A test that needs an optional package skips itself when the package is missing (for example `h5py`, which only the
 Stage-1 data-building code uses).

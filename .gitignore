@@ -22,9 +22,8 @@ work/
 eval_work/
 *.log
 
-# large binary files: tracked only under assets/
+# large binary files
 *.pt
-!assets/**/*.pt
 *.pth
 *.safetensors
 *.npy

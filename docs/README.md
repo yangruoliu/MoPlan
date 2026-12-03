@@ -16,7 +16,6 @@
 Other entry points:
 
 - [../README.md](../README.md): overview and quickstart.
-- [../assets/showcase/README.md](../assets/showcase/README.md): the showcase cases and how to regenerate them.
 - [../moplan/README.md](../moplan/README.md): the core library.
 - [../data/ids/stage1/README.md](../data/ids/stage1/README.md), [../data/ids/stage2_sft/README.md](../data/ids/stage2_sft/README.md):
   the training id lists.

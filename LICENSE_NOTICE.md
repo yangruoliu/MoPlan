@@ -2,13 +2,9 @@
 
 ## This repository
 
-- **Code and text** (everything in this repository except the media files `*.mp4`, `*.png` and `*.jpg` in
-  `assets/showcase/`; this includes `assets/showcase/showcase.py`, `index.html`, the `meta.json` files and
-  `README.md` there): Apache License 2.0, see [LICENSE](LICENSE), except for the third-party text listed below.
-- **MoPlan weights** (Hugging Face `MoPlan/MoPlan`) and the **showcase videos and images** in `assets/showcase/`:
-  Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0),
-  https://creativecommons.org/licenses/by-nc/4.0/ . The showcase material also contains frames and clips of the
-  benchmark and dataset sources listed below, which stay under their own terms.
+- **Code and text**: Apache License 2.0, see [LICENSE](LICENSE), except for the third-party text listed below.
+- **MoPlan weights** (Hugging Face `MoPlan/MoPlan`): Creative Commons Attribution-NonCommercial 4.0
+  International (CC BY-NC 4.0), https://creativecommons.org/licenses/by-nc/4.0/ .
 
 **Third-party text and code inside the repository.** The following is not the authors' own work. It is not covered
 by the grants above and remains under its sources' terms:
@@ -29,9 +25,6 @@ by the grants above and remains under its sources' terms:
   dataset CC BY 4.0, code MIT) and RigidBench (`rb`, evaluation set CC BY 4.0, code MIT); see the datasets table and
   "Third-party licence texts" below. The MoProbe-H instructions (`moprobe_h_rows.jsonl`) and
   `scripts/motionbench/ssv2_templates.json` are the authors' own text.
-- Showcase prompts and first frames: the `meta.json` files and the media in `assets/showcase/` contain PisaBench,
-  Physics-IQ and RigidBench prompts and first frames, and a Something-Something v2 frame and clip (see
-  "Showcase sources" below).
 - Code adapted from Wan2.2 (https://github.com/Wan-Video/Wan2.2 at `1ea34ff`, Copyright 2024-2025 The Alibaba Wan
   Team Authors, Apache-2.0), modified: the sampling helpers of `scripts/s2eval_verified/gen_verified.py` (size rule,
   timesteps, mask and frame writing) and the default negative prompt.
@@ -83,8 +76,7 @@ Software License).
 
 ## Datasets
 
-No training dataset is redistributed here. The repository contains benchmark prompts (see above) and, in
-`assets/showcase/`, a few first frames and short clips of the evaluation sources for illustration. Obtain each
+No training dataset is redistributed here. The repository contains benchmark prompts (see above). Obtain each
 dataset from its official source and follow its terms.
 
 | dataset | used for |
@@ -94,40 +86,13 @@ dataset from its official source and follow its terms.
 | Something-Something v2 (registration required) | Stage-1 and Stage-2 training data (train split); MoProbe (validation split) |
 | Something-Else box annotations for Something-Something v2 | Stage-1 training data |
 | ImageNet ILSVRC-2012 train and validation images (non-commercial research use) | backgrounds (train images) and object cut-outs (validation images) of the synthetic Stage-1 scenes |
-| Physics-IQ (https://github.com/google-deepmind/physics-IQ-benchmark , public bucket `gs://physics-iq-benchmark`; Copyright 2024 DeepMind Technologies Limited; materials CC BY 4.0, software Apache-2.0) | evaluation; first frames and prompts also in MoProbe-P; showcase cases 4–7 |
+| Physics-IQ (https://github.com/google-deepmind/physics-IQ-benchmark , public bucket `gs://physics-iq-benchmark`; Copyright 2024 DeepMind Technologies Limited; materials CC BY 4.0, software Apache-2.0) | evaluation; first frames and prompts also in MoProbe-P |
 | Physics-IQ Verified (Hugging Face `Anates-Labs-Research/Physics-IQ-Verified`, derived from Physics-IQ, CC BY 4.0; a gated download whose access requests are approved automatically) | evaluation |
-| PisaBench (Chenyu Li, Oscar Michel, Xichen Pan, Sainan Liu, Mike Roberts and Saining Xie, "PISA Experiments: Exploring Physics Post-Training for Video Diffusion Models by Watching Stuff Drop", arXiv:2503.09595; Hugging Face dataset `nyu-visionx/pisa-experiments`, Apache-2.0 as declared on its dataset card; code https://github.com/vision-x-nyu/pisa-experiments , Apache-2.0) | evaluation; first frames and prompts also in MoProbe-P; showcase cases 2 and 3 |
-| RigidBench (Swarnim Jain and Shangzhe Wu, "RigidBench: simulator-grounded evaluation data for rigid-body physics in video generation", v1.1.0, https://doi.org/10.5281/zenodo.21649156 , CC BY 4.0; code https://github.com/swarnim-j/RigidBench , MIT, Copyright (c) 2026 Swarnim Jain) | evaluation; first frames and prompts also in MoProbe-P; showcase cases 8 and 9 |
+| PisaBench (Chenyu Li, Oscar Michel, Xichen Pan, Sainan Liu, Mike Roberts and Saining Xie, "PISA Experiments: Exploring Physics Post-Training for Video Diffusion Models by Watching Stuff Drop", arXiv:2503.09595; Hugging Face dataset `nyu-visionx/pisa-experiments`, Apache-2.0 as declared on its dataset card; code https://github.com/vision-x-nyu/pisa-experiments , Apache-2.0) | evaluation; first frames and prompts also in MoProbe-P |
+| RigidBench (Swarnim Jain and Shangzhe Wu, "RigidBench: simulator-grounded evaluation data for rigid-body physics in video generation", v1.1.0, https://doi.org/10.5281/zenodo.21649156 , CC BY 4.0; code https://github.com/swarnim-j/RigidBench , MIT, Copyright (c) 2026 Swarnim Jain) | evaluation; first frames and prompts also in MoProbe-P |
 | Morpheus (https://github.com/physics-from-video/Morpheus , MIT, Copyright (c) 2026 Antonios Tragoudaras; data: Hugging Face `physics-from-video/morpheus-real-world`, MIT as declared on its dataset card) | evaluation; first frames and prompts also in MoProbe-P |
 | VBench-I2V | evaluation (prompts read from your VBench checkout, not shipped) |
 | CausalCascade (Jialiang Li, Zhengning Xu, Zongyang Ma and Shaobo Cui, "A Plausible Future Is Not a Causal Future: Can Video Models Generate How the World Unfolds?", arXiv:2610.15562; dataset: Hugging Face `deepdeltalab/CausalCascade`, CC BY 4.0; code: https://github.com/SJTU-DeepDeltaLab/CausalCascade , MIT, Copyright (c) 2026 CausalCascade contributors) | MoProbe-P first frames and prompts |
-
-## Showcase sources
-
-The videos in `assets/showcase/` were generated from first frames of Physics-IQ, PisaBench, RigidBench and the
-Something-Something v2 validation split, and some of them show the real Something-Something v2 or Physics-IQ clip
-next to the generated ones. The source frames and clips remain subject to the terms of those datasets. Per case
-(numbers as in `assets/showcase/README.md`; each `meta.json` has a `first_frame.attribution` field):
-
-- **Case 1**, Something-Something v2 validation video 9578 (first frame, real panel and strip): (C) 2017 Twenty
-  Billion Neurons GmbH, under the dataset's own terms. The first frame is letterboxed onto a 1280x720 canvas; the
-  real clip is resampled to 7 fps and scaled to 448x256.
-- **Cases 2 and 3**, PisaBench real clips 0090 and 0096 (first frames and prompts; authors and licence in the
-  datasets table): the first frames are letterboxed onto a 1280x720 canvas; the prompts are verbatim.
-- **Cases 4–7**, Physics-IQ (switch frames and the real takes `full-videos/take-1/30FPS`): files of the original
-  Physics-IQ release (https://github.com/google-deepmind/physics-IQ-benchmark , public bucket
-  `gs://physics-iq-benchmark`), Copyright 2024 DeepMind Technologies Limited, licensed under CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/). The evaluation read the switch frames from the Physics-IQ Verified
-  copy; for these four cases the first frames and the real takes were compared by sha256 with the files in the
-  public bucket and are byte-identical. The switch frames are unmodified; the real clips are resampled to 8 fps,
-  scaled to 448x256 and start at the switch frame (see `assets/showcase/README.md`). The mask files
-  (`masks_k16.pt`) are SAM 2.1 instance masks computed from these switch frames.
-- **Cases 8 and 9**, RigidBench samples 00077 and 00059 (first frames and prompts): RigidBench evaluation set v1.1.0
-  by Swarnim Jain and Shangzhe Wu, https://doi.org/10.5281/zenodo.21649156 , licensed under CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/). The first frames are pixel-identical to the RigidBench images, with
-  the PNG text and EXIF chunks removed; the generator prompt is the benchmark prompt plus the sentence " Static shot
-  with no camera movement.". RigidBench states that some of its rendered scenes and objects use BlenderKit assets
-  under Royalty Free or CC0 licences.
 
 ## Third-party licence texts
 
@@ -137,14 +102,12 @@ above. Licence: Creative Commons Attribution 4.0 International, https://creative
 The material is provided by its licensors as-is, without warranties.
 
 **Apache-2.0 material** (PisaBench prompts, first frames and negative prompt; Wan2.2 code and negative prompt): the
-Apache License 2.0 text is in [LICENSE](LICENSE). Changes are described where the material is used (letterboxed
-PisaBench first frames; the Wan2.2 helpers listed above).
+Apache License 2.0 text is in [LICENSE](LICENSE). Changes are described where the material is used (the Wan2.2 helpers listed above).
 
 **MIT material**: the Morpheus prompts and taxonomy constants (`scripts/eval/inputs/morpheus_plain.jsonl`, the `mo`
 rows of `data/moprobe/moprobe_p_rows.jsonl`, `scripts/bench/morpheus_inputs.py`), and the parts of the RigidBench
 and CausalCascade prompts that come from their code repositories (the `rb` and `cc` rows of
-`data/moprobe/moprobe_p_rows.jsonl`, the RigidBench prompts in `assets/showcase/08_*/meta.json` and
-`assets/showcase/09_*/meta.json`) are covered by the following copyright notices and the MIT License text below:
+`data/moprobe/moprobe_p_rows.jsonl`) are covered by the following copyright notices and the MIT License text below:
 
 ```
 Copyright (c) 2026 Antonios Tragoudaras          (Morpheus, https://github.com/physics-from-video/Morpheus)

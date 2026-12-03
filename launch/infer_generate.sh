@@ -2,7 +2,7 @@
 # One video with generate.py (first image + prompt -> MoPlan video).
 #
 # usage: bash launch/infer_generate.sh --image FRAME --prompt TEXT --output OUT.mp4 [generate.py options]
-#   e.g. bash launch/infer_generate.sh --protocol moprobe --image assets/showcase/02_moprobe_two_boxes_fall/first_frame.png \
+#   e.g. bash launch/infer_generate.sh --protocol moprobe --image /path/to/first_frame.png \
 #          --prompt 'A white box and a blue and white box fall at the same time.' --sample-id ps030-pd --output out/ps030.mp4
 # env: WAN_MODEL_DIR, MOPLAN_WEIGHTS, SAM2_CHECKPOINT (see launch/infer_common.sh); GPUS selects the GPU (first one is used)
 set -euo pipefail

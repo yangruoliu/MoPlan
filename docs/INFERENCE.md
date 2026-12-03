@@ -161,21 +161,6 @@ in paper S3 (`scripts/s2eval/hold_known_beyond_horizon.py` and the on-the-fly co
 It is at or before the final Stage-1 horizon (4 s), and can be earlier if all planned objects have left the frame.
 `HOLD_KNOWN_RECEIPT.json` records each item's last known latent in `last_known_hist`.
 
-### Reproducing the showcase panels
-
-`assets/showcase/*/meta.json` records the command, prompt, seed and reference hash of every generated panel. These
-commands print and check them:
-
-```bash
-python assets/showcase/showcase.py commands              # the generate.py commands
-python assets/showcase/showcase.py verify out/showcase      # compare outputs with the reference hashes
-```
-
-The two RigidBench cases (8 and 9) are reported as `NOT-VERIFIABLE`: their references are hashes of the 1280x704
-evaluation exports, not of the files `generate.py` writes, so they do not fail the exit code.
-
-The MoProbe inputs in `assets/showcase` are already the 1280x720 canvases, so do not add `--canvas`.
-
 ## Intermediate files (`--save-intermediates`)
 
 `OUT.work/` holds these files:
@@ -275,8 +260,7 @@ still change pixels, mostly by small amounts:
 2. **SAM 2 masks.** The k16 masks of the Physics-IQ reference runs were made by an older version of the mask builder
    that is not in this repository. Their records name the source `sam2.1_hiera_large_automatic+filter_v2`, while the
    released `scripts/cache_sam2_masks.py` + `scripts/filter_sam2_masks_v2.py` write
-   `sam2.1_hiera_large_automatic+nearest_labels_v2+filter_v2`. These masks are not distributed (except the four of
-   the showcase Physics-IQ cases, `assets/showcase/0[4-7]_*/masks_k16.pt`), so Physics-IQ runs
+   `sam2.1_hiera_large_automatic+nearest_labels_v2+filter_v2`. These masks are not distributed, so Physics-IQ runs
    (and their Stage-1 plans) are not expected to be bit-exact, independent of the GPU (see [EVALUATION.md,
    Bit-exact reproduction](EVALUATION.md#bit-exact-reproduction)). Beyond that, automatic masks depend on the GPU,
    the sam2 commit and the CUDA kernels. Pass the original k16 mask file with `--masks` (or `MASKS_DIR=` in the batch

@@ -1,6 +1,6 @@
 # MoPlan
 
-This repository contains the code of **MoPlan**: inference, training of all stages, evaluation, the MoProbe measurement, and the showcase examples.
+This repository contains the code of **MoPlan**: inference, training of all stages, evaluation, the MoProbe measurement.
 
 ## Overview
 
@@ -25,7 +25,6 @@ launch/                single-node bash launchers (inference, training, smoke te
 setup/                 environment check, third-party install, weight download and checksums
 data/ids/              frozen id lists of the Stage-1, GT-SFT and RAFT training sets
 data/moprobe/          MoProbe probe manifests (ids, prompts, set definitions; no frames)
-assets/showcase/       9 qualitative comparison cases with inputs, commands and reference hashes
 docs/                  documentation (index: docs/README.md)
 tests/                 CPU tests (no GPU, weights or data needed)
 tools/                 weights manifest (sizes and sha256 of the released weights)
@@ -72,7 +71,7 @@ call `ffmpeg` / `ffprobe` from `PATH`; without it the full check reports them as
 Generate one video from a first frame and a prompt:
 
 ```bash
-python generate.py --image assets/showcase/02_moprobe_two_boxes_fall/first_frame.png \
+python generate.py --image /path/to/first_frame.png \
     --prompt "A white box and a blue and white box fall at the same time." \
     --sample-id ps030-pd --output out/two_boxes.mp4
 ```
@@ -120,31 +119,13 @@ Besides the variables above, they read:
 
 
 
-## Showcase
-
-[assets/showcase/](assets/showcase/README.md) holds 9 comparison cases of MoPlan and the pretrained Wan2.2, grouped
-by finding. Videos are not included. Every case has its exact first frame, prompt,
-seed, the `generate.py` command of each generated panel and the sha256 of the original output; the Physics-IQ cases
-(4-7) also include the first-frame masks of the original run:
-
-```bash
-python assets/showcase/showcase.py commands --case 7     # print the commands of one case (1-9)
-python assets/showcase/showcase.py verify out/showcase   # compare regenerated panels with the references
-```
-
-The commands need `WAN_MODEL_DIR` for both models, and `MOPLAN_WEIGHTS` and `SAM2_CHECKPOINT` for MoPlan. The two
-RigidBench cases (8, 9) are reported as `NOT-VERIFIABLE`: their references are hashes of the evaluation exports, not
-of the files `generate.py` writes (see [assets/showcase/README.md](assets/showcase/README.md)).
-
 ## Data
 
 No training data is redistributed. The training sets are defined by the id lists in `data/ids/` and are rebuilt
 from the raw datasets (ImageNet, PhyCo, Physics 101, Something-Something v2) with the scripts in this repository,
 under each dataset's own terms. The benchmarks are downloaded from their official sources. What the repository does
 contain from third parties: the benchmark prompts used as evaluation inputs (`scripts/eval/inputs/*.jsonl`,
-`data/moprobe/moprobe_p_rows.jsonl`), and, in the showcase folder, first frames of Physics-IQ, PisaBench, RigidBench
-and the Something-Something v2 validation split and short real clips of Physics-IQ and Something-Something v2, for
-illustration. These stay under their sources' terms; [LICENSE_NOTICE.md](LICENSE_NOTICE.md) gives the authors,
+`data/moprobe/moprobe_p_rows.jsonl`). These stay under their sources' terms; [LICENSE_NOTICE.md](LICENSE_NOTICE.md) gives the authors,
 licences and licence texts. The MoProbe measurement bundle is not distributed.
 
 Raw training data to download (build steps in [docs/DATA_STAGE1.md](docs/DATA_STAGE1.md) and
@@ -164,5 +145,5 @@ Raw training data to download (build steps in [docs/DATA_STAGE1.md](docs/DATA_ST
 
 ## Licence
 
-The code is released under the Apache License 2.0 ([LICENSE](LICENSE)). The MoPlan weights and the showcase images in `assets/showcase/` are released under CC BY-NC 4.0 (non-commercial). Third-party models, packages and
+The code is released under the Apache License 2.0 ([LICENSE](LICENSE)). The MoPlan weights are released under CC BY-NC 4.0 (non-commercial). Third-party models, packages and
 datasets keep their own licences; see [LICENSE_NOTICE.md](LICENSE_NOTICE.md).

@@ -320,9 +320,8 @@ def test_gitignore_rules(tmp_path):
 
     for path in ["weights/Wan2.2-I2V-A14B-Diffusers/model_index.json", "third_party/co-tracker/setup.py",
                  "outputs/a/video.mp4", "workspace/x.json", "work/runs/x.json", "moplan/__pycache__/a.pyc",
-                 "ckpt/lora_params.pt", "cache/flow.npy", "clip.mp4", "setup/env.sh"]:
+                 "ckpt/lora_params.pt", "cache/flow.npy", "clip.mp4", "setup/env.sh", "assets/example/video.mp4", "assets/prior/prior_latent.pt"]:
         assert ignored(path), path
-    for path in ["assets/showcase/01_case/comparison.mp4", "assets/prior/prior_latent.pt",
-                 "setup/env.sh.example", "moplan/stage2.py", "configs/stage2/inference.yaml",
+    for path in ["setup/env.sh.example", "moplan/stage2.py", "configs/stage2/inference.yaml",
                  "setup/checksums.json"]:
         assert not ignored(path), path
